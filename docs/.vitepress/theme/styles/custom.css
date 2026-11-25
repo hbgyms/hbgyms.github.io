@@ -1,0 +1,17 @@
+#VPSidebarNav > div.group > section > div.item {
+	display: none;
+}
+
+#VPSidebarNav > div > section > div.items > div:nth-child(1) > div > a > p {
+	font-size: 16px;
+}
+
+.VPDoc .content-container img {
+	border-radius: 5px;
+	margin: 0 auto;
+}
+
+.VPImage.image-src {
+	border-radius: 50%;
+	box-shadow: 0 0 20px 10px rgba(255, 255, 255, 0.7);
+}
