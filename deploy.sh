@@ -27,7 +27,7 @@ echo "-------------------------------------------------------------------"
 # 推送到github
 echo "------push to github start"
 
-git push -u --force git@github.com:hbgyms/hbgyms.github.io.git master
+git push -u --force git@github.com:hbgyms/hbgyms.github.io.git main
 
 echo "------push to github end"
 
