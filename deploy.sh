@@ -29,8 +29,5 @@ echo "------push to github start"
 
 git push -u --force git@github.com:hbgyms/hbgyms.github.io.git master
 
-# git config --global --unset http.proxy
-# git config --global --unset https.proxy
-
 echo "------push to github end"
 
