@@ -27,9 +27,6 @@ echo "-------------------------------------------------------------------"
 # 推送到github
 echo "------push to github start"
 
-# git config --global http.proxy socks5://127.0.0.1:10808
-# git config --global https.proxy socks5://127.0.0.1:10808
-
 git push -u --force git@github.com:hbgyms/hbgyms.github.io.git master
 
 # git config --global --unset http.proxy
