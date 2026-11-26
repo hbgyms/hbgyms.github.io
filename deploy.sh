@@ -19,7 +19,7 @@ git commit -m  "build: $message"
 
 # 推送到gitee
 echo "------push to gitee start"
-git push -u git@gitee.com:loveagri/handout.git master
+git push -u git@gitee.com:hbgyms/handout.git master
 echo "------push to gitee end"
 
 
