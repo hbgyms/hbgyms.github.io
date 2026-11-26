@@ -19,7 +19,7 @@ git commit -m  "build: $message"
 
 # 推送到gitee
 echo "------push to gitee start"
-git push -u --force git@gitee.com:loveagri/note.git master
+git push -u git@gitee.com:loveagri/handout.git master
 echo "------push to gitee end"
 
 
@@ -30,7 +30,7 @@ echo "------push to github start"
 # git config --global http.proxy socks5://127.0.0.1:10808
 # git config --global https.proxy socks5://127.0.0.1:10808
 
-git push -u --force git@github.com:loveagri/note.git master
+git push -u --force git@github.com:hbgyms/hbgyms.github.io.git master
 
 # git config --global --unset http.proxy
 # git config --global --unset https.proxy

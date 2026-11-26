@@ -1,7 +1,7 @@
 name: "部署VitePress"
 on:
     push:
-        branches: [master]
+        branches: [main]
 env:
     TZ: Asia/Shanghai
 jobs:
@@ -24,7 +24,7 @@ jobs:
             - name: Setup Node
               uses: actions/setup-node@v4
               with:
-                  node-version: 22
+                  node-version: 24
                   cache: pnpm # 或 pnpm / yarn
 
             - name: Install dependencies
@@ -45,47 +45,7 @@ jobs:
             - name: Deploy
               run: |
                   cd dist
-                  echo 'www.todoit.com' > CNAME
                   git init && git add -A
                   git commit -m 'deploy'
                   git branch -M page
-                  git push -f https://${{ secrets.GH_TOKEN }}@github.com/loveagri/blog.git page
-                  git push -f https://${{ secrets.GH_TOKEN }}@github.com/loveagri/loveagri.github.io.git page
-
-            # - name: Upload artifact
-            #   uses: actions/upload-artifact@master
-            #   with:
-            #       name: build-output
-            #       path: dist
-
-            # - name: remove dist
-            #   run: rm -rf dist
-
-    # deploy:
-    #     needs: build
-    #     runs-on: ubuntu-latest
-    #     name: Deploy
-    #     steps:
-    #         - name: Download artifact
-    #           uses: actions/download-artifact@master
-    #           with:
-    #               name: build-output
-    #               path: dist
-    #         - name: Git Configuration
-    #           run: |
-    #               git config --global user.email "282656050@qq.com" && git config --global user.name "loveagri"
-    #               git config --global core.quotePath false
-    #               git config --global core.autocrlf false
-    #               git config --global core.safecrlf true
-    #               git config --global core.ignorecase false
-
-    #         - name: Deploy
-    #           run: |
-    #               pwd
-    #               ls -al
-    #               cd dist
-    #               echo 'www.dotohi.com' > CNAME
-    #               git init && git add -A
-    #               git commit -m 'deploy'
-    #               git branch -M master
-    #               git push -f https://${{ secrets.GH_TOKEN }}@github.com/loveagri/blog.git master
+                  git push -f https://${{ secrets.GH_TOKEN }}@github.com/hbgyms/hbgyms.github.io.git gh_page
