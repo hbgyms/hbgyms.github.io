@@ -1,4 +1,4 @@
-name: "部署VitePress"
+name: "handout"
 on:
     push:
         branches: [main]
