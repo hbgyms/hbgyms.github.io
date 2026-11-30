@@ -34,5 +34,4 @@ coverage/
 test*.**
 test/
 download.sh
-*.json
 pics/

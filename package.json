@@ -1,0 +1,41 @@
+{
+  "name": "docs",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@arco-design/web-vue": "^2.57.0",
+    "@arco-plugins/vite-vue": "^1.4.5",
+    "@mermaid-js/mermaid-cli": "^10.9.1",
+    "@shikijs/vitepress-twoslash": "^1.29.2",
+    "@types/blueimp-md5": "^2.18.2",
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^20.17.24",
+    "directory-tree": "^3.5.2",
+    "dotenv": "^16.4.7",
+    "fast-glob": "^3.3.3",
+    "feed": "^4.2.2",
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^14.1.0",
+    "markdown-it-footnote": "^4.0.0",
+    "mermaid": "^10.9.3",
+    "prismjs": "^1.30.0",
+    "unplugin-auto-import": "^0.18.6",
+    "unplugin-vue-components": "^0.27.5",
+    "vitepress": "^1.6.4",
+    "vitepress-plugin-mermaid": "^2.0.17"
+  },
+  "scripts": {
+    "docs:dev": "vitepress dev docs --clean-cache --clean-temp",
+    "docs:build": "vitepress build docs --clean-cache --clean-temp",
+    "docs:preview": "pnpm run docs:build && vitepress preview docs"
+  },
+  "dependencies": {
+    "@types/markdown-it-footnote": "^3.0.4",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "algoliasearch": "^4.24.0",
+    "axios": "^1.8.2",
+    "blueimp-md5": "^2.19.0",
+    "markdown-it-mathjax3": "^4.3.2",
+    "vue": "^3.5.13"
+  }
+}
