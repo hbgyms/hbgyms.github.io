@@ -47,5 +47,5 @@ jobs:
                   cd dist
                   git init && git add -A
                   git commit -m 'deploy'
-                  git branch -M page
+                  git branch -M gh_page
                   git push -f https://${{ secrets.GH_TOKEN }}@github.com/hbgyms/hbgyms.github.io.git gh_page
