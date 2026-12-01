@@ -1,0 +1,9 @@
+{
+  "name": "hbgyms",
+  "installCommand": "pnpm install",
+  "buildCommand": "pnpm run docs:build",
+  "assets": {
+    "directory": "./dist",
+    "notFoundStrategy": "singlePageApplication"
+  }
+}
