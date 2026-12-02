@@ -1,6 +1,0 @@
----
-barName: Javascript
----
-
-# Javascript
-
