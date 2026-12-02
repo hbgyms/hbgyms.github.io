@@ -1,13 +1,13 @@
-import { defineConfig } from 'vitepress'
-import { head } from './configs/head'
-import { markdown } from './configs/markdown'
-import { themeConfig } from './configs/theme'
-import { withMermaid } from 'vitepress-plugin-mermaid'
+import { defineConfig } from 'vitepress';
+import { head } from './configs/head';
+import { markdown } from './configs/markdown';
+import { themeConfig } from './configs/theme';
+import { withMermaid } from 'vitepress-plugin-mermaid';
 
 export default withMermaid(
 	defineConfig({
 		lang: 'zh-CN',
-		title: "静思田园",
+		title: "讲义",
 		description: '时不时记录一点点',
 
 		cleanUrls: false,
@@ -27,4 +27,4 @@ export default withMermaid(
 			'packages/:pkg/src/(.*)': ':pkg/index.md'
 		},
 	})
-)
+);
