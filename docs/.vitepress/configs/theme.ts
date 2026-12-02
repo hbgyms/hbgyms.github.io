@@ -1,8 +1,8 @@
-import type { DefaultTheme } from 'vitepress'
-import nav from '../scripts/nav'
-import { notFound } from "./notFound"
-import sidebar from "../scripts/sidebar"
-import { localSearchOptions } from './search/local-search'
+import type { DefaultTheme } from 'vitepress';
+import nav from '../scripts/nav';
+import { notFound } from "./notFound";
+import sidebar from "../scripts/sidebar";
+import { localSearchOptions } from './search/local-search';
 
 export const themeConfig: DefaultTheme.Config = {
 	logo: '/logo.png',
@@ -17,8 +17,7 @@ export const themeConfig: DefaultTheme.Config = {
 	},
 
 	socialLinks: [
-		{ icon: 'github', link: 'https://github.com/loveagri', ariaLabel: 'github' },
-		// { icon: 'gitlab', link: 'https://gitlab.com/iswant', ariaLabel: 'gitlab' },
+		{ icon: 'github', link: 'https://github.com/hbgyms', ariaLabel: 'github' },
 		{ icon: 'gitee', link: 'https://gitee.com/loveagri', ariaLabel: 'gitee' }
 	],
 	search: {
@@ -74,4 +73,4 @@ export const themeConfig: DefaultTheme.Config = {
 		publicSecurityRecordCode: '京公网安备11010802043456', // 联网备案号
 		copyright: `Copyright © 2020-${new Date().getFullYear()} Loveagri` // 版权信息
 	}
-}
+};
