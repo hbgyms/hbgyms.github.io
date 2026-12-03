@@ -1,0 +1,1 @@
+import{_ as t,c as e,o as a}from"./chunks/framework.BrJYEL96.js";const m=JSON.parse('{"title":"","description":"","frontmatter":{},"headers":[],"relativePath":"try.md","filePath":"try.md","lastUpdated":1796217010000}'),r={name:"try.md"};function o(s,c,n,d,p,_){return a(),e("div")}const f=t(r,[["render",o]]);export{m as __pageData,f as default};
