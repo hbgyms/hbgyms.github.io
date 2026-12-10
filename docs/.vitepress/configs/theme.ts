@@ -71,6 +71,6 @@ export const themeConfig: DefaultTheme.Config = {
 		showFooter: true, // 是否显示页脚
 		icpRecordCode: '冀ICP备19024518号', // ICP备案号
 		publicSecurityRecordCode: '京公网安备11010802043456', // 联网备案号
-		copyright: `Copyright © 2020-${new Date().getFullYear()} Loveagri` // 版权信息
+		copyright: `Copyright © 2026-${new Date().getFullYear()} Loveagri` // 版权信息
 	}
 };
