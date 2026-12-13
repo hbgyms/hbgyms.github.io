@@ -33,7 +33,7 @@ export const markdown: MarkdownOptions = {
 	image: {
 		lazyLoading: true
 	},
-	// 代码块高亮
+	// 代码块高亮，现在版本是2，vitepress升级到2后，transformerTwoslash需要升级
 	codeTransformers: [transformerTwoslash()],
 	config: (md) => {
 		md.use(footnote);
