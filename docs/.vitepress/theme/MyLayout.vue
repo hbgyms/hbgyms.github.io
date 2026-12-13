@@ -1,10 +1,5 @@
 <template>
 	<Layout>
-		<!--		<template #doc-footer-before>-->
-		<!--			<Copyright-->
-		<!--				v-if="(frontmatter?.aside ?? true) && (frontmatter?.showArticleMetadata ?? true) && !(frontmatter.authorLink)"-->
-		<!--				:key="md5(page.relativePath)"/>-->
-		<!--		</template>-->
 		<template #layout-bottom>
 			<Footer
 				v-if="!hasSidebar && (theme.footerConfig?.showFooter ?? true) && (frontmatter?.showFooter ?? true)" />

@@ -40,13 +40,16 @@ export default withMermaid(
 		mermaid: {
 			theme: 'default'
 		},
-		async postRender() {
-			console.log('\n✅ [HOOK] postRender: VitePress SSG 页面渲染完成');
-		},
+
+		//生命周期
+		// async postRender() {
+		// 	console.log('\n✅ [HOOK] postRender: VitePress SSG 页面渲染完成');
+		// },
 
 		// vite: {
 		// 	plugins: [
 		// 		{
+		// 修改主页文件
 		// 			name: 'copy-index-after-ssg',
 		// 			async closeBundle() {
 		// 				console.log('\n✅ [HOOK] closeBundle：开始后置覆盖 index.html');

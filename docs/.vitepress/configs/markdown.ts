@@ -33,9 +33,12 @@ export const markdown: MarkdownOptions = {
 	image: {
 		lazyLoading: true
 	},
+	// 代码块高亮
 	codeTransformers: [transformerTwoslash()],
 	config: (md) => {
 		md.use(footnote);
+
+		// 图片CDN加速
 		const defaultRender = md.renderer.rules.image;
 		md.renderer.rules.image = function (tokens, idx, options, env, self) {
 
