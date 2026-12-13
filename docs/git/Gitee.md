@@ -29,105 +29,59 @@
 
 2. 点击注册
 
-   <img src="https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/13/70100_reg.png" alt="reg" style="zoom:80%;" />
-
-
+ <img src="https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/13/70100_reg.png" alt="reg" style="zoom:80%;" />
 
 3. 上传头像后一路下一步直到进入到工作台
 
-![图片](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/20/19524_image-20260919205318775.png)
-
-
+![图片](/2026-09-19/20/19524_image-20260919205318775.png)
 
 4. 鼠标移动到头像上，点击账号设置
 
 ![image-20260919210136387](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/20522_image-20260919210136387.png)
 
-
-
-
-
 5. 绑定第三方账号，任选一个即可
 
-   ![](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/67381_image-20260919210321684.png)
-
-
+    ![](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/67381_image-20260919210321684.png)
 
 6. 设置邮箱
 
-   ![image-20260919210639769](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/37583_image-20260919210639769.png)
-
-
-
-
+    ![image-20260919210639769](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/37583_image-20260919210639769.png)
 
 ![image-20260919210822306](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/31324_image-20260919210822306.png)
 
-
-
 ![image-20260919210849282](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/92485_image-20260919210849282.png)
-
-
 
 ![image-20260919211002371](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/98136_image-20260919211002371.png)
 
-
-
 ![image-20260919211120299](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/38916_image-20260919211120299.png)
 
-
-
-
-
 ![image-20260919211245396](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/50473_image-20260919211245396.png)
-
-
 
 7. 创建项目
 
 ![image-20260919211437807](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/34152_image-20260919211437807.png)
 
-
-
 ![image-20260919211726765](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/19909_image-20260919211726765.png)
 
-
-
 ![image-20260919211757662](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/74816_image-20260919211757662.png)
-
-
-
-
 
 8. 添加协作开发者，需要共同开发者提供Gitee协作账号
 
 ![image-20260919212103765](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/8364_image-20260919212103765.png)
 
-
-
 ![image-20260919212144256](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/97417_image-20260919212144256.png)
-
-
 
 ![image-20260919212209023](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/53666_image-20260919212209023.png)
 
-
-
 ![image-20260919212505405](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/39090_image-20260919212505405.png)
-
-
 
 ![image-20260919212736700](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/6597_image-20260919212736700.png)
 
 ![image-20260919212804584](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/8570_image-20260919212804584.png)
 
-
-
 9. 个人仓库地址
 
-   ![image-20260920204157498](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-20/20/87396_image-20260920204157498.png)
-
-
+    ![image-20260920204157498](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-20/20/87396_image-20260920204157498.png)
 
 #### 简易的命令行入门教程:
 
@@ -171,10 +125,8 @@ git push # 直接推送到远端
 从远端仓库克隆代码
 
 ```sh
-git clone https://gitee.com/用户名/仓库.git 
+git clone https://gitee.com/用户名/仓库.git
 ```
-
-
 
 #### 授权验证
 

@@ -79,7 +79,6 @@ function goToLink(url, paramName, paramValue) {
 	} else {
 		window.location.href = url;
 	}
-	console.log(url, paramName, paramValue);
 }
 
 // 定义文章属性

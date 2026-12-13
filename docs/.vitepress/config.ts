@@ -2,7 +2,17 @@ import { defineConfig } from 'vitepress';
 import { head } from './configs/head';
 import { markdown } from './configs/markdown';
 import { themeConfig } from './configs/theme';
-import { withMermaid } from 'vitepress-plugin-mermaid';
+import { withMermaid } from 'vitepress-mermaid-viewer';
+import { fileURLToPath } from 'node:url';
+import fs from 'node:fs';
+import path from 'node:path';
+
+
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const srcIndex = path.join(__dirname, '../public/index.html');
+const outIndex = path.join(__dirname, '../.vitepress/dist/index.html');
+
 
 export default withMermaid(
 	defineConfig({
@@ -26,5 +36,31 @@ export default withMermaid(
 		rewrites: {
 			'packages/:pkg/src/(.*)': ':pkg/index.md'
 		},
+		// 可选：在这里写 mermaid 全局配置
+		mermaid: {
+			theme: 'default'
+		},
+		async postRender() {
+			console.log('\n✅ [HOOK] postRender: VitePress SSG 页面渲染完成');
+		},
+
+		// vite: {
+		// 	plugins: [
+		// 		{
+		// 			name: 'copy-index-after-ssg',
+		// 			async closeBundle() {
+		// 				console.log('\n✅ [HOOK] closeBundle：开始后置覆盖 index.html');
+		// 				if (fs.existsSync(srcIndex)) {
+		// 					// 保证输出目录存在
+		// 					fs.mkdirSync(path.dirname(outIndex), { recursive: true });
+		// 					fs.copyFileSync(srcIndex, outIndex);
+		// 					console.log(`✅ 已复制 public/index.html 覆盖到 ${outIndex}`);
+		// 				} else {
+		// 					console.log(`⚠️ 找不到源文件：${srcIndex}`);
+		// 				}
+		// 			}
+		// 		}
+		// 	]
+		// }
 	})
 );
