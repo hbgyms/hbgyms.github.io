@@ -29,7 +29,7 @@ echo "-------------------------------------------------------------------"
 # 推送到github
 echo "------push to github start"
 
-git push -u --force git@github.com:loveagri/handout.git main
+
 
 echo "------push to github end"
 
