@@ -7,7 +7,7 @@ titleTemplate: 个人技术知识库，记录和分享个人碎片化、结构�
 
 hero:
   name: Love make all better
-  text: 用心生活，为爱而拼
+  text:
   tagline: 记录每天的点点滴滴
   actions:
     - theme: alt
@@ -17,7 +17,7 @@ hero:
       text: 试验场
       link: /try
   image:
-    src: /computer.png
+    src: /assets/computer.png
     alt: Love make all better
 
 # features:

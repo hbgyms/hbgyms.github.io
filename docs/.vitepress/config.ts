@@ -17,13 +17,13 @@ const outIndex = path.join(__dirname, '../.vitepress/dist/index.html');
 export default withMermaid(
 	defineConfig({
 		lang: 'zh-CN',
-		title: "讲义",
+		title: "产业学院",
 		description: '时不时记录一点点',
 
 		cleanUrls: false,
 		base: '',//如果你使用的是 Github（或 GitLab）页面并部署到 user.github.io/repo/，请将 base 设置为 /repo/
 		outDir: '../dist',
-		cacheDir: '../cache',
+		cacheDir: '../.cache',
 
 		metaChunk: true,
 		lastUpdated: true,

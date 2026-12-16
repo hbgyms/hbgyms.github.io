@@ -5,7 +5,7 @@ import sidebar from "../scripts/sidebar";
 import { localSearchOptions } from './search/local-search';
 
 export const themeConfig: DefaultTheme.Config = {
-	logo: '/logo.png',
+	logo: '/assets/logo.png',
 	nav: [...nav()],
 	sidebar: sidebar(),
 	notFound,
