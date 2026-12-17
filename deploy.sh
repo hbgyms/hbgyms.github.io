@@ -19,7 +19,7 @@ git commit -m  "build: $message"
 
 # 推送到gitee
 echo "------push to gitee start"
-git push -u git@gitcode.com:loveagri/handout.git main
+git push -u git@gitee.com:loveagri/handout.git main
 echo "------push to gitee end"
 
 
@@ -27,9 +27,9 @@ echo "-------------------------------------------------------------------"
 
 
 # 推送到github
-# echo "------push to github start"
+echo "------push to github start"
 
-# git push -u --force https://hbgyms:$GITHUB_PAT@github.com/hbgyms/hbgyms.github.io.git main
+git push -u --force https://hbgyms:$GITHUB_PAT@github.com/hbgyms/hbgyms.git main
 
-# echo "------push to github end"
+echo "------push to github end"
 
