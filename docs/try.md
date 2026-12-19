@@ -1,1 +1,1 @@
-lovess
+lov
