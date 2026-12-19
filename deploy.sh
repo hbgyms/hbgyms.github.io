@@ -29,7 +29,7 @@ echo "-------------------------------------------------------------------"
 # 推送到github
 echo "------push to github start"
 
-git push -u https://hbgyms:$GITHUB_PAT@github.com/hbgyms/hbgyms.git main
+git push -u https://hbgyms:$GITHUB_PAT@github.com/hbgyms/hbgyms.github.io.git main
 
 echo "------push to github end"
 
