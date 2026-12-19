@@ -9,7 +9,6 @@ export const themeConfig: DefaultTheme.Config = {
 	nav: [...nav()],
 	sidebar: sidebar(),
 	notFound,
-
 	outline: {
 		label: '目录', // 右侧大纲标题文本配置
 		level: [2, 4],

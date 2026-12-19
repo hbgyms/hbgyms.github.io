@@ -131,7 +131,7 @@
 		flex-wrap: wrap;
 		align-items: center;
 		width: calc(100% + 25px);
-		margin: -25px 0 18px -25px;
+		margin: -35px 0 18px -25px;
 		padding: 0;
 		font-size: 14px;
 		line-height: 1.5;
