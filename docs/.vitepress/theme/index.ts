@@ -1,9 +1,8 @@
-import type {Theme} from 'vitepress'
-import DefaultTheme from 'vitepress/theme'
-import './styles/index.css'
+import type { Theme } from 'vitepress';
+import DefaultTheme from 'vitepress/theme';
+import './styles/index.css';
 import '@arco-design/web-vue/dist/arco.css';
-import NpmBadge from './components/NpmBadge.vue'
-import MyHTML from './components/MyHTML.vue'
+import NpmBadge from '@/theme/components/NpmBadge.vue';
 import MyLayout from './MyLayout.vue';
 
 
@@ -11,9 +10,8 @@ import MyLayout from './MyLayout.vue';
 export default {
 	extends: DefaultTheme,
 	Layout: MyLayout,
-	enhanceApp({app, router, siteData}) {
-		app.component('NpmBadge', NpmBadge)
-		app.component('MyHTML', MyHTML)
+	enhanceApp({ app, router, siteData }) {
+		app.component('NpmBadge', NpmBadge);
 	},
 } satisfies Theme
 

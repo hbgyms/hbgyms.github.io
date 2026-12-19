@@ -47,24 +47,29 @@ export default withMermaid(
 		// 	console.log('\n✅ [HOOK] postRender: VitePress SSG 页面渲染完成');
 		// },
 
-		// vite: {
-		// 	plugins: [
-		// 		{
-		// 修改主页文件
-		// 			name: 'copy-index-after-ssg',
-		// 			async closeBundle() {
-		// 				console.log('\n✅ [HOOK] closeBundle：开始后置覆盖 index.html');
-		// 				if (fs.existsSync(srcIndex)) {
-		// 					// 保证输出目录存在
-		// 					fs.mkdirSync(path.dirname(outIndex), { recursive: true });
-		// 					fs.copyFileSync(srcIndex, outIndex);
-		// 					console.log(`✅ 已复制 public/index.html 覆盖到 ${outIndex}`);
-		// 				} else {
-		// 					console.log(`⚠️ 找不到源文件：${srcIndex}`);
-		// 				}
-		// 			}
-		// 		}
-		// 	]
-		// }
+		vite: {
+			resolve: {
+				alias: {
+					'@': fileURLToPath(new URL('./', import.meta.url))
+				}
+			}
+			// 	plugins: [
+			// 		{
+			// 修改主页文件
+			// 			name: 'copy-index-after-ssg',
+			// 			async closeBundle() {
+			// 				console.log('\n✅ [HOOK] closeBundle：开始后置覆盖 index.html');
+			// 				if (fs.existsSync(srcIndex)) {
+			// 					// 保证输出目录存在
+			// 					fs.mkdirSync(path.dirname(outIndex), { recursive: true });
+			// 					fs.copyFileSync(srcIndex, outIndex);
+			// 					console.log(`✅ 已复制 public/index.html 覆盖到 ${outIndex}`);
+			// 				} else {
+			// 					console.log(`⚠️ 找不到源文件：${srcIndex}`);
+			// 				}
+			// 			}
+			// 		}
+			// 	]
+		}
 	})
 );

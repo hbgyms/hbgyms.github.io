@@ -3,7 +3,7 @@ layout: false
 ---
 
 <script setup>
-import MyPage from './components/MyPage.vue'
+import Homepage from '@/theme/components/Homepage.vue'
 </script>
 
 <MyPage />
