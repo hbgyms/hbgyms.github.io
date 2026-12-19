@@ -1,6 +1,6 @@
 <template>
 	<Layout>
-		<template #doc-before>
+		<template #doc-top>
 			<Breadcrumb />
 		</template>
 
@@ -19,9 +19,28 @@
 	import Breadcrumb from "@/theme/components/Breadcrumb.vue"
 
 	const { Layout } = DefaultTheme
-	const { page, theme, frontmatter } = useData()
+	const { theme, frontmatter } = useData()
 
 	const hasSidebar = computed(() => {
 		return frontmatter.value.layout !== "home"
 	})
 </script>
+
+<style scoped>
+	:deep(.doc-top) {
+		padding-left: 0;
+		padding-right: 0;
+		margin-left: 0;
+		margin-right: 0;
+	}
+
+	:deep(.doc-top .breadcrumb) {
+		margin-bottom: 18px;
+	}
+
+	@media (max-width: 768px) {
+		:deep(.doc-top .breadcrumb) {
+			margin-bottom: 14px;
+		}
+	}
+</style>

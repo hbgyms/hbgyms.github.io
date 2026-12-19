@@ -30,11 +30,21 @@
 
 			if (item.items?.length) {
 				const result = findSidebarChain(item.items, targetPath, currentParents)
+
 				if (result) return result
 			}
 		}
 
 		return null
+	}
+
+	function titleFromPath(path: string) {
+		const segments = path.split("/").filter(Boolean)
+		const last = segments[segments.length - 1] ?? ""
+
+		return decodeURIComponent(last)
+			.replace(/\.html$/i, "")
+			.replace(/[-_]+/g, " ")
 	}
 
 	const crumbs = computed<Crumb[]>(() => {
@@ -56,7 +66,7 @@
 			const chain = findSidebarChain(sidebar, currentPath)
 
 			if (chain?.length) {
-				// 去掉最后一个当前文件，只保留父级目录/分组。
+				// 不显示当前文件，只保留当前文件的上级目录/分组。
 				const parents = chain.slice(0, -1)
 
 				parents.forEach((item) => {
@@ -70,7 +80,7 @@
 			}
 		}
 
-		// 侧边栏匹配失败时的兜底：只保留上级路径，不显示当前文件名。
+		// 侧边栏匹配失败时，只显示 URL 的上级目录，不显示当前文件名。
 		const segments = currentPath.split("/").filter(Boolean)
 		const parentSegments = segments.slice(0, -1)
 
@@ -78,7 +88,7 @@
 			const link = `/${parentSegments.slice(0, index + 1).join("/")}/`
 
 			result.push({
-				text: decodeURIComponent(segment),
+				text: titleFromPath(segment),
 				link,
 			})
 		})
@@ -89,6 +99,7 @@
 	function go(link?: string, event?: MouseEvent) {
 		if (!link) return
 
+		// 保留 Ctrl / Command / Shift / Alt + 点击，以及鼠标右键打开新标签页的行为。
 		if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)) {
 			return
 		}
@@ -119,10 +130,10 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		width: 100%;
-		margin: 0 0 18px;
+		width: calc(100% + 25px);
+		margin: -25px 0 18px -25px;
 		padding: 0;
-		font-size: 13px;
+		font-size: 14px;
 		line-height: 1.5;
 		color: var(--vp-c-text-3);
 	}
@@ -146,5 +157,17 @@
 		margin: 0 8px;
 		color: var(--vp-c-text-3);
 		user-select: none;
+	}
+
+	@media (max-width: 768px) {
+		.breadcrumb {
+			width: 100%;
+			margin: 0 0 14px;
+			font-size: 12px;
+		}
+
+		.breadcrumb-separator {
+			margin: 0 6px;
+		}
 	}
 </style>
