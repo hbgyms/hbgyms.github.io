@@ -6,4 +6,4 @@ layout: false
 import Homepage from '@/theme/components/Homepage.vue'
 </script>
 
-<MyPage />
+<Homepage />
