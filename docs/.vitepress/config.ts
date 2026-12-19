@@ -19,6 +19,7 @@ export default withMermaid(
 		lang: 'zh-CN',
 		title: "产业学院",
 		description: '时不时记录一点点',
+		// appearance: 'force-dark', #强制网站进入暗色模式，不再显示明暗切换按钮，也不会跟随系统切换
 
 		cleanUrls: false,
 		base: '',//如果你使用的是 Github（或 GitLab）页面并部署到 user.github.io/repo/，请将 base 设置为 /repo/
@@ -27,7 +28,7 @@ export default withMermaid(
 
 		metaChunk: true,
 		lastUpdated: true,
-		srcExclude: ['public'],
+		srcExclude: ['public', 'components'],
 
 		head: head,
 		markdown: markdown,

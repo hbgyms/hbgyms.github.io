@@ -1,7 +1,6 @@
 import type {Theme} from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import './styles/vars.css'
-import './styles/custom.css'
+import './styles/index.css'
 import '@arco-design/web-vue/dist/arco.css';
 import NpmBadge from './components/NpmBadge.vue'
 import MyHTML from './components/MyHTML.vue'

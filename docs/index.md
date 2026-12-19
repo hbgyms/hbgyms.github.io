@@ -1,33 +1,9 @@
 ---
-# https://vitepress.dev/reference/default-theme-home-page
-layout: home
+layout: false
+---
 
-title: 首页
-titleTemplate: 个人技术知识库，记录和分享个人碎片化、结构化、体系化的技术知识内容
+<script setup>
+import MyPage from './components/MyPage.vue'
+</script>
 
-hero:
-  name: Love make all better
-  text:
-  tagline: 记录每天的点点滴滴
-  actions:
-    - theme: alt
-      text: 示例
-      link: /model
-    - theme: alt
-      text: 试验场
-      link: /try
-  image:
-    src: /assets/computer.png
-    alt: Love make all better
-
-# features:
-#   - title: 关于我
-#     icon: 💡
-#     details: 一个爱好英语的程序员，有点小年轻，希望和大家成为好朋友。
-#   - title: 生活点点滴滴
-#     icon: ️️⚡️
-#     details: 记录生活中美好的时刻，把生命中的点点滴滴都堆积成无法比拟的幸福。
-#   - title: 爱
-#     icon: 🎉
-#     details: 爱一个最好的方式，是经营好自己，给对方一个优质的爱人。
-# ---
+<MyPage />
