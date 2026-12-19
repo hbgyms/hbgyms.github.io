@@ -37,16 +37,6 @@
 		return null
 	}
 
-	function titleFromPath(path: string) {
-		const segments = path.split("/").filter(Boolean)
-
-		const last = segments[segments.length - 1] ?? ""
-
-		return decodeURIComponent(last)
-			.replace(/\.html$/i, "")
-			.replace(/[-_]+/g, " ")
-	}
-
 	const crumbs = computed<Crumb[]>(() => {
 		const currentPath = normalizePath(page.value.relativePath || router.route.path)
 		const sidebar = theme.value.sidebar
@@ -66,44 +56,54 @@
 			const chain = findSidebarChain(sidebar, currentPath)
 
 			if (chain?.length) {
-				chain.forEach((item) => {
+				// 去掉最后一个当前文件，只保留父级目录/分组。
+				const parents = chain.slice(0, -1)
+
+				parents.forEach((item) => {
 					result.push({
 						text: item.text,
 						link: item.link ? normalizePath(item.link) : undefined,
 					})
 				})
 
-				const last = chain[chain.length - 1]
-
-				// 侧边栏最后一级如果就是当前页面，不再重复添加。
-				if (last.link && normalizePath(last.link) === currentPath) {
-					return result
-				}
+				return result
 			}
 		}
 
-		// 侧边栏没有匹配时，使用 URL 层级作为回退。
+		// 侧边栏匹配失败时的兜底：只保留上级路径，不显示当前文件名。
 		const segments = currentPath.split("/").filter(Boolean)
+		const parentSegments = segments.slice(0, -1)
 
-		segments.forEach((segment, index) => {
-			const link = `/${segments.slice(0, index + 1).join("/")}/`
+		parentSegments.forEach((segment, index) => {
+			const link = `/${parentSegments.slice(0, index + 1).join("/")}/`
 
 			result.push({
-				text: titleFromPath(segment),
-				link: index === segments.length - 1 ? undefined : link,
+				text: decodeURIComponent(segment),
+				link,
 			})
 		})
 
 		return result
 	})
+
+	function go(link?: string, event?: MouseEvent) {
+		if (!link) return
+
+		if (event && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0)) {
+			return
+		}
+
+		event?.preventDefault()
+		router.go(link)
+	}
 </script>
 
 <template>
 	<nav class="breadcrumb" aria-label="面包屑导航">
 		<template v-for="(crumb, index) in crumbs" :key="`${crumb.text}-${index}`">
-			<RouterLink v-if="crumb.link" :to="crumb.link" class="breadcrumb-link">
+			<a v-if="crumb.link" :href="crumb.link" class="breadcrumb-link" @click="go(crumb.link, $event)">
 				{{ crumb.text }}
-			</RouterLink>
+			</a>
 
 			<span v-else class="breadcrumb-current">
 				{{ crumb.text }}
