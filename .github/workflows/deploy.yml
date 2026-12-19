@@ -45,6 +45,4 @@ jobs:
                   git init && git add -A
                   git commit -m 'deploy'
                   git branch -M gh_page
-                  git push -f https://${{ secrets.TOKEN }}@github.com/hbgyms/hbgyms.github.io.git gh_page
-
-              
+                  git push -f git@github_hbgyms/hbgyms/hbgyms.github.io.git gh_page
