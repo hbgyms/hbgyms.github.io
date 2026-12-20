@@ -166,7 +166,7 @@
 			description:
 				"计算机应用基础、程序设计基础、数据结构、计算机网络、操作系统、数据库基础、网页设计基础等，为后续专业学习奠定基础。",
 			// 站内路由示例："/frontend/"
-			link: "/frontend/",
+			link: "/Basic/",
 		},
 		{
 			id: "core",
@@ -175,7 +175,7 @@
 			description:
 				"Web 前端应用开发、后端应用开发、数据库应用技术、计算机系统运维、信息安全基础、多媒体技术应用、软件测试与项目综合实践等。",
 			// 站内路由示例："/web/"
-			link: "/frontend/",
+			link: "/Core/",
 		},
 		{
 			id: "extension",
@@ -184,7 +184,7 @@
 			description:
 				"数字图形图像处理、交互设计、UI 设计、小程序开发、数据分析与可视化、人工智能应用基础等，拓宽学生的职业发展方向。",
 			// 站内路由示例："/digital-art/"
-			link: "",
+			link: "/Extension/",
 		},
 		{
 			id: "public-elective",
@@ -193,7 +193,7 @@
 			description:
 				"开设人文素养、创新创业、心理健康、劳动教育、信息技术应用等公共选修课程，促进学生综合素质全面发展。",
 			// 站内路由示例："/public-courses/"
-			link: "/mathematics/",
+			link: "/Public-elective/",
 		},
 		{
 			id: "limited-elective",
@@ -202,7 +202,7 @@
 			description:
 				"结合区域数字经济和文旅产业需求，设置数字文创、智慧文旅、系统集成、电商运营等方向的限选课程，强化学生的岗位适配能力。",
 			// 站内路由示例："/limited-courses/"
-			link: "",
+			link: "/Limited-elective",
 		},
 		{
 			id: "practice",
@@ -211,7 +211,7 @@
 			description:
 				"包括课程实训、综合项目实训、跟岗实习、顶岗实习和毕业设计等环节，使学生在真实项目与岗位实践中提升工程实践能力。",
 			// 站内路由示例："/practice/"
-			link: "",
+			link: "/Practice",
 		},
 	]
 
