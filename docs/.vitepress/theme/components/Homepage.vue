@@ -3,7 +3,7 @@
 		<div class="page-container">
 			<header class="page-header">
 				<div class="brand">
-					<img src="/assets/logo.png" class="brand-icon" alt="" />
+					<img src="/assets/logo.png" class="brand-icon" alt="学院 Logo" />
 					<span class="brand-name">计算机应用技术</span>
 				</div>
 
@@ -11,37 +11,25 @@
 					<a href="#courses">课程体系</a>
 					<a href="#gallery">专业风采</a>
 				</nav>
-
-				<button
-					class="theme-switch"
-					:class="{ 'is-dark': isDark }"
-					type="button"
-					role="switch"
-					:aria-checked="isDark"
-					aria-label="切换明暗主题"
-					@click="toggleTheme">
-					<span class="theme-icon theme-icon-light">☀</span>
-					<span class="theme-icon theme-icon-dark">☾</span>
-					<span class="theme-thumb"></span>
-				</button>
 			</header>
 
 			<main>
 				<section id="home" class="hero">
 					<div class="hero-content">
-						<p class="eyebrow">Hebei Arts & Crafts · Cultural Tourism Industry College</p>
-						<h1>河北工艺美术职业学院<br />（文化旅游产业学院）<br />计算机应用技术专业</h1>
+						<p class="eyebrow">Hebei Arts &amp; Crafts · Cultural Tourism Industry College</p>
+						<h1>
+							河北工艺美术职业学院<br />
+							（文化旅游产业学院）<br />
+							计算机应用技术
+						</h1>
 						<p class="description">
-							面向数字文创、智慧文旅、Web 应用开发、计算机系统运维与数字内容处理等岗位，
-							培养具备扎实计算机基础、较强实践能力和艺术审美素养的技术技能人才。
+							面向数字文创、智慧文旅、Web
+							应用开发、计算机系统运维与数字内容处理等岗位，培养具备扎实计算机基础、较强实践能力和艺术审美素养的技术技能人才。
 						</p>
 
 						<div class="actions">
-							<button class="btn btn-primary" @click="handlePrimaryClick">了解课程体系</button>
 							<a class="btn btn-secondary" href="#gallery">查看专业风采</a>
 						</div>
-
-						<p v-if="message" class="tip">{{ message }}</p>
 					</div>
 
 					<div class="hero-card">
@@ -75,59 +63,20 @@
 					<h2>核心课程</h2>
 
 					<div class="feature-grid">
-						<article class="feature-card">
-							<div class="feature-icon">📘</div>
-							<h3>专业基础课程</h3>
-							<p>
-								计算机应用基础、程序设计基础、数据结构、计算机网络、
-								操作系统、数据库基础、网页设计基础等，为后续专业学习奠定基础。
-							</p>
-						</article>
+						<a
+							v-for="course in courses"
+							:key="course.id"
+							class="feature-card"
+							:href="course.link || undefined"
+							:class="{ 'is-link': course.link }"
+							:target="course.link && isExternalLink(course.link) ? '_blank' : undefined"
+							:rel="course.link && isExternalLink(course.link) ? 'noopener noreferrer' : undefined">
+							<div class="feature-icon">{{ course.icon }}</div>
+							<h3>{{ course.title }}</h3>
+							<p>{{ course.description }}</p>
 
-						<article class="feature-card">
-							<div class="feature-icon">💻</div>
-							<h3>专业核心课程</h3>
-							<p>
-								Web 前端应用开发、后端应用开发、数据库应用技术、
-								计算机系统运维、信息安全基础、多媒体技术应用、 软件测试与项目综合实践等。
-							</p>
-						</article>
-
-						<article class="feature-card">
-							<div class="feature-icon">🎨</div>
-							<h3>专业拓展课</h3>
-							<p>
-								数字图形图像处理、交互设计、UI 设计、小程序开发、
-								数据分析与可视化、人工智能应用基础等，拓宽学生的职业发展方向。
-							</p>
-						</article>
-
-						<article class="feature-card">
-							<div class="feature-icon">📚</div>
-							<h3>公共选修课</h3>
-							<p>
-								开设人文素养、创新创业、心理健康、劳动教育、
-								信息技术应用等公共选修课程，促进学生综合素质全面发展。
-							</p>
-						</article>
-
-						<article class="feature-card">
-							<div class="feature-icon">🧩</div>
-							<h3>专业限选课</h3>
-							<p>
-								结合区域数字经济和文旅产业需求，设置数字文创、
-								智慧文旅、系统集成、电商运营等方向的限选课程， 强化学生的岗位适配能力。
-							</p>
-						</article>
-
-						<article class="feature-card">
-							<div class="feature-icon">🛠️</div>
-							<h3>实习实践课</h3>
-							<p>
-								包括课程实训、综合项目实训、跟岗实习、顶岗实习和毕业设计等环节，
-								使学生在真实项目与岗位实践中提升工程实践能力。
-							</p>
-						</article>
+							<span v-if="course.link" class="card-link"> 查看课程设置 → </span>
+						</a>
 					</div>
 				</section>
 
@@ -197,12 +146,67 @@
 <script setup>
 	import { ref, onMounted, onBeforeUnmount } from "vue"
 
-	const message = ref("")
 	const currentTime = ref("")
-	const isDark = ref(false)
 
 	let timer = null
 	let carouselTimer = null
+
+	const courses = [
+		{
+			id: "basic",
+			icon: "📘",
+			title: "专业基础课程",
+			description:
+				"计算机应用基础、程序设计基础、数据结构、计算机网络、操作系统、数据库基础、网页设计基础等，为后续专业学习奠定基础。",
+			// 在此填写链接，例如："/frontend/" 或 "/computer/basic/"
+			link: "/frontend/",
+		},
+		{
+			id: "core",
+			icon: "💻",
+			title: "专业核心课程",
+			description:
+				"Web 前端应用开发、后端应用开发、数据库应用技术、计算机系统运维、信息安全基础、多媒体技术应用、软件测试与项目综合实践等。",
+			// 在此填写链接，例如："/frontend/" 或 "/web/"
+			link: "",
+		},
+		{
+			id: "extension",
+			icon: "🎨",
+			title: "专业拓展课",
+			description:
+				"数字图形图像处理、交互设计、UI 设计、小程序开发、数据分析与可视化、人工智能应用基础等，拓宽学生的职业发展方向。",
+			// 在此填写链接，例如："/digital-art/"
+			link: "",
+		},
+		{
+			id: "public-elective",
+			icon: "📚",
+			title: "公共选修课",
+			description:
+				"开设人文素养、创新创业、心理健康、劳动教育、信息技术应用等公共选修课程，促进学生综合素质全面发展。",
+			// 在此填写链接，例如："/public-courses/"
+			link: "",
+		},
+		{
+			id: "limited-elective",
+			icon: "🧩",
+			title: "专业限选课",
+			description:
+				"结合区域数字经济和文旅产业需求，设置数字文创、智慧文旅、系统集成、电商运营等方向的限选课程，强化学生的岗位适配能力。",
+			// 在此填写链接，例如："/limited-courses/"
+			link: "",
+		},
+		{
+			id: "practice",
+			icon: "🛠️",
+			title: "实习实践课",
+			description:
+				"包括课程实训、综合项目实训、跟岗实习、顶岗实习和毕业设计等环节，使学生在真实项目与岗位实践中提升工程实践能力。",
+			// 在此填写链接，例如："/practice/"
+			link: "",
+		},
+	]
 
 	const slides = [
 		{
@@ -256,21 +260,8 @@
 		})
 	}
 
-	function handlePrimaryClick() {
-		message.value = "请向下查看专业课程体系和专业风采。"
-		document.getElementById("courses")?.scrollIntoView({
-			behavior: "smooth",
-		})
-	}
-
-	function syncThemeClass() {
-		document.documentElement.classList.toggle("dark", isDark.value)
-		localStorage.setItem("vitepress-theme-appearance", isDark.value ? "dark" : "light")
-	}
-
-	function toggleTheme() {
-		isDark.value = !isDark.value
-		syncThemeClass()
+	function isExternalLink(link) {
+		return /^(https?:)?\/\//.test(link) || link.startsWith("mailto:")
 	}
 
 	function nextSlide() {
@@ -296,13 +287,6 @@
 	onMounted(() => {
 		updateTime()
 		timer = setInterval(updateTime, 1000)
-
-		const savedTheme = localStorage.getItem("vitepress-theme-appearance")
-
-		isDark.value =
-			savedTheme === "dark" || (!savedTheme && window.matchMedia("(prefers-color-scheme: dark)").matches)
-
-		syncThemeClass()
 		startAutoPlay()
 	})
 
@@ -355,15 +339,10 @@
 	}
 
 	.brand-icon {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 34px;
-		height: 34px;
+		width: 38px;
+		height: 38px;
+		object-fit: contain;
 		border-radius: 10px;
-		background: linear-gradient(135deg, #3b82f6, #a855f7);
-		color: #fff;
-		font-weight: 800;
 	}
 
 	.page-nav {
@@ -389,58 +368,6 @@
 
 	:global(html.dark) .page-nav a:hover {
 		color: #fff;
-	}
-
-	.theme-switch {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		width: 70px;
-		height: 34px;
-		padding: 0 8px;
-		border: 1px solid rgba(100, 116, 139, 0.3);
-		border-radius: 999px;
-		background: rgba(15, 23, 42, 0.08);
-		cursor: pointer;
-		transition:
-			background 0.25s,
-			border-color 0.25s;
-	}
-
-	.theme-switch.is-dark {
-		background: rgba(59, 130, 246, 0.24);
-		border-color: rgba(96, 165, 250, 0.55);
-	}
-
-	.theme-icon {
-		position: relative;
-		z-index: 1;
-		font-size: 13px;
-		line-height: 1;
-	}
-
-	.theme-icon-light {
-		margin-right: auto;
-	}
-
-	.theme-icon-dark {
-		margin-left: auto;
-	}
-
-	.theme-thumb {
-		position: absolute;
-		top: 3px;
-		left: 3px;
-		width: 26px;
-		height: 26px;
-		border-radius: 50%;
-		background: #fff;
-		box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
-		transition: transform 0.25s ease;
-	}
-
-	.theme-switch.is-dark .theme-thumb {
-		transform: translateX(36px);
 	}
 
 	.hero {
@@ -510,12 +437,6 @@
 		transform: translateY(-2px);
 	}
 
-	.btn-primary {
-		background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-		color: #fff;
-		box-shadow: 0 14px 30px rgba(59, 130, 246, 0.28);
-	}
-
 	.btn-secondary {
 		border-color: rgba(100, 116, 139, 0.35);
 		color: #1e293b;
@@ -530,16 +451,6 @@
 		border-color: rgba(148, 163, 184, 0.3);
 		color: #e2e8f0;
 		background: rgba(255, 255, 255, 0.04);
-	}
-
-	.tip {
-		margin: 20px 0 0;
-		color: #047857;
-		font-size: 14px;
-	}
-
-	:global(html.dark) .tip {
-		color: #a7f3d0;
 	}
 
 	.hero-card {
@@ -638,19 +549,30 @@
 	}
 
 	.feature-card {
+		display: flex;
+		flex-direction: column;
+		min-height: 245px;
 		padding: 28px;
 		border: 1px solid rgba(100, 116, 139, 0.18);
 		border-radius: 20px;
 		background: rgba(255, 255, 255, 0.75);
+		text-decoration: none;
+		color: inherit;
 		transition:
 			transform 0.2s,
 			border-color 0.2s,
-			background 0.2s;
+			background 0.2s,
+			box-shadow 0.2s;
 	}
 
 	.feature-card:hover {
 		transform: translateY(-4px);
 		border-color: rgba(59, 130, 246, 0.5);
+		box-shadow: 0 18px 38px rgba(15, 23, 42, 0.08);
+	}
+
+	.feature-card.is-link {
+		cursor: pointer;
 	}
 
 	:global(html.dark) .feature-card {
@@ -660,6 +582,7 @@
 
 	:global(html.dark) .feature-card:hover {
 		border-color: rgba(96, 165, 250, 0.5);
+		box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
 	}
 
 	.feature-icon {
@@ -680,6 +603,18 @@
 
 	:global(html.dark) .feature-card p {
 		color: #94a3b8;
+	}
+
+	.card-link {
+		margin-top: auto;
+		padding-top: 18px;
+		color: #2563eb;
+		font-size: 14px;
+		font-weight: 700;
+	}
+
+	:global(html.dark) .card-link {
+		color: #93c5fd;
 	}
 
 	.carousel {
