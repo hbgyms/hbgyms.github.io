@@ -9,7 +9,7 @@
 
 				<nav class="page-nav">
 					<a href="#courses">课程体系</a>
-					<a href="#gallery">专业风采</a>
+					<a href="/git">Git</a>
 				</nav>
 			</header>
 
@@ -175,7 +175,7 @@
 			description:
 				"Web 前端应用开发、后端应用开发、数据库应用技术、计算机系统运维、信息安全基础、多媒体技术应用、软件测试与项目综合实践等。",
 			// 站内路由示例："/web/"
-			link: "",
+			link: "/frontend/",
 		},
 		{
 			id: "extension",
@@ -193,7 +193,7 @@
 			description:
 				"开设人文素养、创新创业、心理健康、劳动教育、信息技术应用等公共选修课程，促进学生综合素质全面发展。",
 			// 站内路由示例："/public-courses/"
-			link: "",
+			link: "/mathematics/",
 		},
 		{
 			id: "limited-elective",
