@@ -340,7 +340,7 @@
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		font-size: 18px;
+		font-size: 24px;
 		font-weight: 700;
 		white-space: nowrap;
 	}
