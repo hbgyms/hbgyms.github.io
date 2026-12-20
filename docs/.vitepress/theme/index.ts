@@ -12,24 +12,5 @@ export default {
 
 	enhanceApp({ app, router, siteData }) {
 		app.component('NpmBadge', NpmBadge);
-
-		if (typeof window !== 'undefined') {
-			const STORAGE_KEY = 'vitepress-theme-appearance';
-
-			const savedMode = window.localStorage.getItem(STORAGE_KEY);
-			const initialDark =
-				savedMode === 'dark'
-					? true
-					: savedMode === 'light'
-						? false
-						: true;
-
-			document.documentElement.classList.toggle('dark', initialDark);
-
-			window.localStorage.setItem(
-				STORAGE_KEY,
-				initialDark ? 'dark' : 'light'
-			);
-		}
 	}
 } satisfies Theme;
