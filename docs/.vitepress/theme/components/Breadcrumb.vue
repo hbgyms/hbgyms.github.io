@@ -1,7 +1,6 @@
 <script setup lang="ts">
-	import { computed, ref, watch } from "vue"
+	import { computed, ref, watch, nextTick } from "vue"
 	import { useData, useRouter } from "vitepress"
-	import type { DefaultTheme } from "vitepress/theme"
 
 	interface Crumb {
 		text: string
@@ -9,223 +8,225 @@
 		current?: boolean
 	}
 
-	const { page, theme } = useData()
+	const { page } = useData()
 	const router = useRouter()
 
-	// 保存每个目录 index.md 的标题。
-	// key 是目录路径，例如 /git/
-	const directoryTitleMap = ref<Record<string, string>>({})
+	// 兜底映射。
+	// 扫描结果无法自动注入时，可直接在这里补充。
+	// 注意：key 必须以 / 开头并以 / 结尾。
+	const manualDirectoryTitles: Record<string, string> = {
+		"/cyber-security/": "网络安全",
+		"/frontend/": "前端",
+		"/frontend/css/": "CSS",
+		"/frontend/html/": "HTML",
+		"/git/": "Git",
+		"/mathematics/": "数学",
+		"/network/": "网络基础",
+	}
+
+	const directoryTitleMap = ref<Record<string, string>>({
+		...manualDirectoryTitles,
+	})
+
+	// 每个目录页面读取到的第一个 h1。
+	const h1Map = ref<Record<string, string>>({})
 
 	function normalizePath(path: string) {
 		if (!path || path === "/") return "/"
 		return path.endsWith("/") ? path : `${path}/`
 	}
 
-	function findSidebarChain(
-		items: DefaultTheme.SidebarItem[],
-		targetPath: string,
-		parents: DefaultTheme.SidebarItem[] = [],
-	): DefaultTheme.SidebarItem[] | null {
-		for (const item of items) {
-			const currentParents = [...parents, item]
-
-			if (item.link && normalizePath(item.link) === targetPath) {
-				return currentParents
-			}
-
-			if (item.items && item.items.length) {
-				const result = findSidebarChain(item.items, targetPath, currentParents)
-
-				if (result) return result
-			}
-		}
-
-		return null
-	}
-
-	function titleFromPath(path: string) {
-		const segments = path.split("/").filter(Boolean)
-		const last = segments[segments.length - 1] || ""
-
-		return decodeURIComponent(last)
+	function titleFromDirectory(directorySegment: string) {
+		return decodeURIComponent(directorySegment)
 			.replace(/\.html$/i, "")
 			.replace(/[-_]+/g, " ")
 	}
 
-	function getDirectoryPath(relativePath?: string) {
-		if (!relativePath) return "/"
+	function getDirectorySegments(relativePath?: string) {
+		if (!relativePath) return []
 
-		const parts = relativePath.split("/").filter(Boolean)
+		const segments = relativePath.split("/").filter(Boolean)
+		const last = segments[segments.length - 1] || ""
 
-		// git/repository.md => /git/
-		// git/index.md      => /git/
-		if (parts.length <= 1) return "/"
-
-		return `/${parts.slice(0, -1).join("/")}/`
-	}
-
-	function getIndexRelativePath(directoryPath: string) {
-		if (directoryPath === "/") return "index.md"
-		return `${directoryPath.replace(/^\//, "")}index.md`
-	}
-
-	function getH1FromHtml(html?: string) {
-		if (!html) return ""
-
-		const match = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i)
-		if (!match) return ""
-
-		return match[1]
-			.replace(/<[^>]+>/g, "")
-			.replace(/&nbsp;/g, " ")
-			.replace(/&amp;/g, "&")
-			.replace(/&lt;/g, "<")
-			.replace(/&gt;/g, ">")
-			.replace(/\s+/g, " ")
-			.trim()
-	}
-
-	function resolveIndexTitle(directoryPath: string): string {
-		const cached = directoryTitleMap.value[directoryPath]
-		if (cached) return cached
-
-		try {
-			const siteData = theme.value as any
-			const pages = siteData?.pages || []
-			const indexRelativePath = getIndexRelativePath(directoryPath)
-
-			const indexPage = pages.find((item: any) => {
-				const relativePath = item?.relativePath || ""
-				const path = normalizePath(item?.path || "")
-
-				return relativePath === indexRelativePath || path === directoryPath
-			})
-
-			if (!indexPage) return ""
-
-			// 优先级 1：index.md 的 page.title。
-			const pageTitle = indexPage.title?.trim()
-			if (pageTitle) return pageTitle
-
-			// 优先级 2：index.md 正文第一个 h1。
-			const h1 = getH1FromHtml(indexPage.content)
-			if (h1) return h1
-		} catch (error) {
-			console.warn("读取 index.md 标题失败：", error)
+		// 普通文件和 index.md 都不显示文件名，只保留目录层级。
+		if (last.endsWith(".md") || last.endsWith(".html")) {
+			return segments.slice(0, -1)
 		}
 
-		return ""
+		return segments
 	}
 
-	async function loadCurrentDirectoryTitle() {
+	function getDirectoryPath(segments: string[], index: number) {
+		return `/${segments.slice(0, index + 1).join("/")}/`
+	}
+
+	function getH1FromDocument() {
+		const article = document.querySelector(".vp-doc article, .vp-doc .vp-doc, main article, main")
+
+		const h1 = article?.querySelector("h1")
+		return h1?.textContent?.trim() || ""
+	}
+
+	function parseFrontmatter(content: string) {
+		const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+		if (!match) return {}
+
+		const result: Record<string, string> = {}
+
+		for (const rawLine of match[1].split(/\r?\n/)) {
+			const line = rawLine.trim()
+			if (!line || line.startsWith("#")) continue
+
+			const colonIndex = line.indexOf(":")
+			if (colonIndex === -1) continue
+
+			const key = line.slice(0, colonIndex).trim()
+			let value = line.slice(colonIndex + 1).trim()
+
+			if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+				value = value.slice(1, -1)
+			}
+
+			result[key] = value
+		}
+
+		return result
+	}
+
+	function getTitleFromMarkdown(content: string) {
+		const frontmatter = parseFrontmatter(content)
+
+		// 优先级：barName > title > 第一个 h1。
+		return (
+			frontmatter.barName?.trim() || frontmatter.title?.trim() || content.match(/^#\s+(.+)$/m)?.[1]?.trim() || ""
+		)
+	}
+
+	async function readIndexFromSource(directoryPath: string) {
 		try {
-			const directoryPath = getDirectoryPath(page.value.relativePath)
+			const url = `${import.meta.env.BASE_URL}${directoryPath}index.md`
+			const response = await fetch(url)
 
-			if (directoryPath === "/") return
+			if (!response.ok) return ""
 
-			let title = ""
+			const content = await response.text()
+			return getTitleFromMarkdown(content)
+		} catch {
+			return ""
+		}
+	}
 
-			// 如果当前页就是 index.md，直接使用当前页。
-			if (/index\.md$/i.test(page.value.relativePath || "")) {
-				title = page.value.title?.trim() || getH1FromHtml((page.value as any).content) || "index"
-			} else {
-				title = resolveIndexTitle(directoryPath)
+	async function readIndexFromPage(directoryPath: string) {
+		try {
+			const url = `${import.meta.env.BASE_URL}${directoryPath}`
+			const response = await fetch(url)
+
+			if (!response.ok) return ""
+
+			const html = await response.text()
+			const doc = new DOMParser().parseFromString(html, "text/html")
+
+			const h1 = doc.querySelector(".vp-doc article h1, article h1, main h1")?.textContent?.trim()
+
+			return h1 || ""
+		} catch {
+			return ""
+		}
+	}
+
+	async function loadDirectoryTitle(directoryPath: string) {
+		if (!directoryPath || directoryPath === "/") return
+		if (directoryTitleMap.value[directoryPath]) return
+
+		// 优先尝试原始 Markdown。
+		let title = await readIndexFromSource(directoryPath)
+
+		// 原始 Markdown 取不到时，读取目录页面渲染后的 h1。
+		if (!title) {
+			title = await readIndexFromPage(directoryPath)
+		}
+
+		if (title) {
+			directoryTitleMap.value = {
+				...directoryTitleMap.value,
+				[directoryPath]: title,
 			}
+		}
+	}
 
-			if (title) {
-				directoryTitleMap.value = {
-					...directoryTitleMap.value,
-					[directoryPath]: title,
-				}
-			}
-		} catch (error) {
-			console.warn("加载目录标题失败：", error)
+	async function loadAllDirectoryTitles() {
+		const segments = getDirectorySegments(page.value.relativePath)
+		const paths = segments.map((_, index) => getDirectoryPath(segments, index))
+
+		for (const path of paths) {
+			await loadDirectoryTitle(path)
 		}
 	}
 
 	watch(
 		() => page.value.relativePath,
-		() => {
-			loadCurrentDirectoryTitle()
+		async () => {
+			await nextTick()
+
+			// 当前目录页面的 h1 立即作为结果。
+			const currentH1 = getH1FromDocument()
+			const segments = getDirectorySegments(page.value.relativePath)
+
+			if (currentH1 && segments.length) {
+				const currentPath = getDirectoryPath(segments, segments.length - 1)
+
+				h1Map.value = {
+					...h1Map.value,
+					[currentPath]: currentH1,
+				}
+
+				// 如果 index.md 没有 barName/title，也用页面 h1。
+				if (!directoryTitleMap.value[currentPath]) {
+					directoryTitleMap.value = {
+						...directoryTitleMap.value,
+						[currentPath]: currentH1,
+					}
+				}
+			}
+
+			await loadAllDirectoryTitles()
 		},
 		{ immediate: true },
 	)
 
 	const crumbs = computed(() => {
+		const result: Crumb[] = [
+			{
+				text: "首页",
+				link: "/",
+			},
+		]
+
 		try {
-			const relativePath = page.value.relativePath || ""
-			const currentRoutePath = normalizePath(router.route.path)
+			const segments = getDirectorySegments(page.value.relativePath)
 
-			console.log("breadcrumb debug", {
-				relativePath,
-				routePath: router.route.path,
-				title: page.value.title,
-			})
-
-			const segments = relativePath.split("/").filter(Boolean)
-			const currentDirectoryPath = getDirectoryPath(relativePath)
-
-			const result: Crumb[] = [
-				{
-					text: "首页",
-					link: "/",
-				},
-			]
-
-			// 只显示目录层级，不显示普通文件名。
-			const directorySegments = segments.slice(0, -1)
-
-			if (!directorySegments.length) {
+			if (!segments.length) {
 				return result
 			}
 
-			const sidebar = theme.value.sidebar
-			let sidebarChain: DefaultTheme.SidebarItem[] = []
+			segments.forEach((segment, index) => {
+				const isLastDirectory = index === segments.length - 1
+				const directoryPath = getDirectoryPath(segments, index)
 
-			if (Array.isArray(sidebar)) {
-				const matched = findSidebarChain(sidebar, currentRoutePath)
-				if (matched) {
-					sidebarChain = matched
-				}
-			}
-
-			directorySegments.forEach((segment, index) => {
-				const isLastDirectory = index === directorySegments.length - 1
-				const directoryPath = `/${directorySegments.slice(0, index + 1).join("/")}/`
-
-				let text = titleFromPath(segment)
-
-				const sidebarItem = sidebarChain[index]
-				if (sidebarItem?.text) {
-					text = sidebarItem.text
-				}
-
-				if (isLastDirectory && directoryPath === currentDirectoryPath) {
-					const indexTitle = directoryTitleMap.value[directoryPath] || resolveIndexTitle(directoryPath)
-
-					if (indexTitle) {
-						text = indexTitle
-					}
-				}
+				const title =
+					directoryTitleMap.value[directoryPath] || h1Map.value[directoryPath] || titleFromDirectory(segment)
 
 				result.push({
-					text,
+					text: title,
 					link: isLastDirectory ? undefined : directoryPath,
 					current: isLastDirectory,
 				})
 			})
-
-			return result
 		} catch (error) {
-			console.error("面包屑计算失败：", error)
-
-			return [
-				{
-					text: "首页",
-					link: "/",
-				},
-			]
+			console.error("面包屑生成失败：", error)
 		}
+
+		return result
 	})
 
 	function go(link?: string, event?: MouseEvent) {
