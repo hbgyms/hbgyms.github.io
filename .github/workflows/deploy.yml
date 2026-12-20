@@ -37,14 +37,6 @@ jobs:
             - name: Build
               run: pnpm run docs:build
 
-            - name: Git Configuration
-              run: |
-                  git config --global user.email "282656050@qq.com" && git config --global user.name "loveagri"
-                  git config --global core.quotePath false
-                  git config --global core.autocrlf false
-                  git config --global core.safecrlf true
-                  git config --global core.ignorecase false
-
             - name: Deploy to gh-pages
               uses: JamesIves/github-pages-deploy-action@v4
               with:
