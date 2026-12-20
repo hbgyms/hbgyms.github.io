@@ -63,20 +63,27 @@
 					<h2>核心课程</h2>
 
 					<div class="feature-grid">
-						<a
-							v-for="course in courses"
-							:key="course.id"
-							class="feature-card"
-							:href="course.link || undefined"
-							:class="{ 'is-link': course.link }"
-							:target="course.link && isExternalLink(course.link) ? '_blank' : undefined"
-							:rel="course.link && isExternalLink(course.link) ? 'noopener noreferrer' : undefined">
-							<div class="feature-icon">{{ course.icon }}</div>
-							<h3>{{ course.title }}</h3>
-							<p>{{ course.description }}</p>
+						<template v-for="course in courses" :key="course.id">
+							<a
+								v-if="course.link"
+								:href="course.link"
+								class="feature-card is-link"
+								:target="isExternalLink(course.link) ? '_blank' : '_self'"
+								:rel="isExternalLink(course.link) ? 'noopener noreferrer' : undefined">
+								<div class="feature-icon">{{ course.icon }}</div>
+								<h3>{{ course.title }}</h3>
+								<p>{{ course.description }}</p>
+								<span class="card-link">
+									{{ isExternalLink(course.link) ? "访问外部链接 ↗" : "查看课程内容 →" }}
+								</span>
+							</a>
 
-							<span v-if="course.link" class="card-link"> 查看课程设置 → </span>
-						</a>
+							<article v-else class="feature-card">
+								<div class="feature-icon">{{ course.icon }}</div>
+								<h3>{{ course.title }}</h3>
+								<p>{{ course.description }}</p>
+							</article>
+						</template>
 					</div>
 				</section>
 
@@ -158,7 +165,7 @@
 			title: "专业基础课程",
 			description:
 				"计算机应用基础、程序设计基础、数据结构、计算机网络、操作系统、数据库基础、网页设计基础等，为后续专业学习奠定基础。",
-			// 在此填写链接，例如："/frontend/" 或 "/computer/basic/"
+			// 站内路由示例："/frontend/"
 			link: "/frontend/",
 		},
 		{
@@ -167,7 +174,7 @@
 			title: "专业核心课程",
 			description:
 				"Web 前端应用开发、后端应用开发、数据库应用技术、计算机系统运维、信息安全基础、多媒体技术应用、软件测试与项目综合实践等。",
-			// 在此填写链接，例如："/frontend/" 或 "/web/"
+			// 站内路由示例："/web/"
 			link: "",
 		},
 		{
@@ -176,7 +183,7 @@
 			title: "专业拓展课",
 			description:
 				"数字图形图像处理、交互设计、UI 设计、小程序开发、数据分析与可视化、人工智能应用基础等，拓宽学生的职业发展方向。",
-			// 在此填写链接，例如："/digital-art/"
+			// 站内路由示例："/digital-art/"
 			link: "",
 		},
 		{
@@ -185,7 +192,7 @@
 			title: "公共选修课",
 			description:
 				"开设人文素养、创新创业、心理健康、劳动教育、信息技术应用等公共选修课程，促进学生综合素质全面发展。",
-			// 在此填写链接，例如："/public-courses/"
+			// 站内路由示例："/public-courses/"
 			link: "",
 		},
 		{
@@ -194,7 +201,7 @@
 			title: "专业限选课",
 			description:
 				"结合区域数字经济和文旅产业需求，设置数字文创、智慧文旅、系统集成、电商运营等方向的限选课程，强化学生的岗位适配能力。",
-			// 在此填写链接，例如："/limited-courses/"
+			// 站内路由示例："/limited-courses/"
 			link: "",
 		},
 		{
@@ -203,7 +210,7 @@
 			title: "实习实践课",
 			description:
 				"包括课程实训、综合项目实训、跟岗实习、顶岗实习和毕业设计等环节，使学生在真实项目与岗位实践中提升工程实践能力。",
-			// 在此填写链接，例如："/practice/"
+			// 站内路由示例："/practice/"
 			link: "",
 		},
 	]
@@ -378,6 +385,10 @@
 		padding: 72px 0 90px;
 	}
 
+	.hero-content {
+		text-align: center;
+	}
+
 	.eyebrow {
 		margin: 0 0 14px;
 		color: #2563eb;
@@ -395,11 +406,12 @@
 		font-size: clamp(30px, 4.5vw, 50px);
 		line-height: 1.2;
 		letter-spacing: -0.04em;
+		text-align: center;
 	}
 
 	.description {
 		max-width: 620px;
-		margin: 0 0 30px;
+		margin: 0 auto 30px;
 		color: #64748b;
 		font-size: 17px;
 		line-height: 1.8;
@@ -412,6 +424,7 @@
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 14px;
 	}
 
