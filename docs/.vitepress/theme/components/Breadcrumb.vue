@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import { computed, ref, watch, nextTick } from "vue"
 	import { useData, useRouter } from "vitepress"
+	const { frontmatter } = useData()
 
 	interface Crumb {
 		text: string
@@ -242,7 +243,7 @@
 </script>
 
 <template>
-	<nav class="breadcrumb" aria-label="面包屑导航">
+	<nav class="breadcrumb" aria-label="面包屑导航" v-if="!!frontmatter.Breadcrumb">
 		<template v-for="(crumb, index) in crumbs" :key="`${crumb.text}-${index}`">
 			<a v-if="crumb.link" :href="crumb.link" class="breadcrumb-link" @click="go(crumb.link, $event)">
 				{{ crumb.text }}

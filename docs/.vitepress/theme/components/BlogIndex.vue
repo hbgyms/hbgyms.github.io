@@ -1,8 +1,6 @@
 <script setup lang="ts">
 	import { data as posts } from "./blog.data"
 
-	console.log(posts)
-
 	function getDateTime(time: number) {
 		return new Date(time).toISOString()
 	}
