@@ -57,7 +57,15 @@
 
 ![image-20260919211245396](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/50473_image-20260919211245396.png)
 
-7. 创建项目
+Gitee注册成功之后，点击进入个人主页
+
+![image-20261226222445374](https://raw.gitcode.com/loveagri/pic/raw/main/2026-12-26/22/64271_image-20261226222445374.png)
+
+进入个人主页后，将地址栏个人主页地址复制粘贴到老师提供的在线Excel地址相应地方
+
+![image-20261226222642474](https://raw.gitcode.com/loveagri/pic/raw/main/2026-12-26/22/66041_image-20261226222642474.png)
+
+7. 创建仓库
 
 ![image-20260919211437807](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-19/21/34152_image-20260919211437807.png)
 
@@ -82,6 +90,8 @@
 9. 个人仓库地址
 
     ![image-20260920204157498](https://raw.gitcode.com/loveagri/pic/raw/main/2026-09-20/20/87396_image-20260920204157498.png)
+
+
 
 #### 简易的命令行入门教程:
 
