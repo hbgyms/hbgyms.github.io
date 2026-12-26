@@ -100,7 +100,7 @@ Expiration：有效期，默认 30 天，建议选 90 days 或自定义一个较
 
 __第1步  进入项目仓库__
 
-进入你的期末项目作业仓库`[2026-front-final-project](https://gitee.com/loveagri/2026-front-final-project)`，仓库中至少有入口文件 `index.html`
+进入你的期末项目作业仓库[20**-front-final-project](https://gitee.com/loveagri/2026-front-final-project)，仓库中至少有入口文件 `index.html`
 
 
 
