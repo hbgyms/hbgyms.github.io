@@ -142,7 +142,7 @@ __第2步  打开仓库镜像管理__
 
 **第4步 去 GitHub 确认文件已经到位**
 
-打开 https://github.com/你的用户名/你的用户名.github.io，如果能看到 index.html 和 README.md，文件有提交时间，就说明推送成功了
+打开 `https://github.com/你的用户名/你的用户名.github.io`，如果能看到 index.html 和 README.md，文件有提交时间，就说明推送成功了
 
 ## 开启 GitHub Pages
 
