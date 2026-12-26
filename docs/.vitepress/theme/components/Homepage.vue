@@ -8,7 +8,7 @@
 				</div>
 
 				<nav class="page-nav">
-					<a href="#courses">课程体系</a>
+					<a href="https://www.todoit.cn">静思田园</a>
 					<a href="/git">Git</a>
 				</nav>
 			</header>
