@@ -2,6 +2,7 @@ import { transformerTwoslash } from "@shikijs/vitepress-twoslash";
 import type { MarkdownOptions } from 'vitepress';
 import footnote from 'markdown-it-footnote'; // 脚注 https://blog.csdn.net/gitblog_00080/article/details/139368750
 
+// https://raw.gitcode.com/loveagri/pic/raw/main/2024-02-21/22/v2-28402152865d950ef51bb8befd7da255_1440w_20240221222249.png
 const CDN_PREFIX = 'https://raw.gitcode.com/loveagri/pic/raw/main/';
 
 function joinUrl(base: string, ...segments: string[]) {

@@ -28,7 +28,7 @@ export default withMermaid(
 
 		metaChunk: true,
 		lastUpdated: true,
-		srcExclude: ['public', 'components'],
+		srcExclude: ['public', 'components', 'assets'],
 
 		head: head,
 		markdown: markdown,
@@ -41,7 +41,9 @@ export default withMermaid(
 		mermaid: {
 			theme: 'default'
 		},
-
+		build: {
+			chunkSizeWarningLimit: 800
+		},
 		//生命周期
 		// async postRender() {
 		// 	console.log('\n✅ [HOOK] postRender: VitePress SSG 页面渲染完成');

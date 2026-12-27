@@ -35,3 +35,5 @@ test*.**
 test/
 download.sh
 pics/
+/docs/public/_docs_
+/docs/assets

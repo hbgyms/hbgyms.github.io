@@ -38,7 +38,7 @@ export function getDirTree(
 			extensions: /\.md$/,
 			normalizePath: true,
 			attributes: ['type'],
-			exclude: /.vitepress|public|single|model|components|about/,
+			exclude: /.vitepress|public|single|model|assets|components|about/,
 		},
 		...config,
 	});
